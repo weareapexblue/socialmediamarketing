@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { FaqList } from "@/components/faq-list";
 import { MotionReveal } from "@/components/motion-reveal";
 import { PageShell } from "@/components/page-shell";
@@ -9,14 +11,22 @@ import { buildPageMetadata } from "@/lib/metadata";
 import { buildSchemaData } from "@/lib/schema";
 
 export const metadata = buildPageMetadata({
-  title: "Social Media Management Pricing from $400 | SMM.VIP",
+  title: "Social Media Management Packages: $400, $800 & $1,500/mo",
   description:
-    "Compare SocialMediaMarketing.VIP plans from $400 to $1,500 per month. Friendly social media management for Maryland local businesses.",
+    "Compare $400, $800, and $1,500 monthly social media packages. See posts, video, platforms, and human engagement included. Paid ads are scoped separately.",
   path: "/pricing",
   keywords: ["social media pricing", "small business social media packages", "maryland social media plans"]
 });
 
 const faqItems = [
+  {
+    question: "Is the monthly price per platform?",
+    answer: "No. Each monthly price covers the platforms listed in that tier within its stated content and engagement scope. Tier 1 covers Facebook and Instagram together for $400 per month."
+  },
+  {
+    question: "Are on-site shoots and extra videos included?",
+    answer: "We use approved business photos, clips, and updates and help organize what to capture. On-site photography, travel, extra videos, and specialized production need a separately agreed scope."
+  },
   {
     question: "How much does social media management cost in Maryland?",
     answer:
@@ -76,7 +86,7 @@ export default function PricingPage() {
       <SchemaJsonLd data={schemaData} />
       <PageShell
         badge="Pricing"
-        title="Choose the plan that fits your stage"
+        title="Social media management packages, with clear monthly pricing"
         intro="Clear monthly pricing, friendly support, and real human interaction. No bloated retainers. No fake promises."
         breadcrumbs={breadcrumbs}
       >
@@ -125,6 +135,24 @@ export default function PricingPage() {
         </section>
 
         <AdsCta />
+
+        <section className="mt-10 rounded-3xl border border-leaf/20 bg-leaf/10 p-7 sm:p-8">
+          <h2 className="font-heading text-3xl text-ink">What your monthly budget covers</h2>
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
+            <div>
+              <h3 className="font-heading text-2xl text-ink">A defined content and conversation routine</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/80">Your plan covers the listed platforms, posting frequency, video scope, and engagement. Engagement means following relevant potential customers, commenting thoughtfully on targeted posts, and replying to DMs and comments. We agree on approved answers, escalation contacts, and monitoring expectations before managing conversations.</p>
+            </div>
+            <div>
+              <h3 className="font-heading text-2xl text-ink">Real input from your business</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/80">You provide accurate business details, approved photos or clips, account access, and timely approvals. Paid campaign management, media spend, on-site shoots, and additional production are separate scope questions. Growth reporting and profile optimization are Tier 3 inclusions.</p>
+            </div>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <Link href="/blog/social-media-management-cost-maryland" className="text-sm font-bold text-ocean hover:underline">Read our social media cost guide</Link>
+            <Link href="/how-it-works" className="text-sm font-bold text-ocean hover:underline">See the planning and approval process</Link>
+          </div>
+        </section>
 
         <div className="mt-12">
           <h2 className="font-heading text-3xl text-ink">Pricing FAQ</h2>

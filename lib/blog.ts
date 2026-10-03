@@ -1,5 +1,6 @@
 import type { LongFormSection } from "@/lib/industries";
 import type { FaqItem } from "@/lib/schema";
+import { buyerArticles } from "@/lib/buyer-articles";
 
 export type BlogPost = {
   slug: string;
@@ -11,10 +12,12 @@ export type BlogPost = {
   sections: LongFormSection[];
   relatedIndustrySlugs: string[];
   relatedServiceSlugs: string[];
+  relatedLocationSlugs?: string[];
   faq: FaqItem[];
 };
 
 export const blogPosts: BlogPost[] = [
+  ...buyerArticles,
   {
     slug: "why-social-media-still-matters-for-small-businesses",
     title: "Why Social Media Still Matters for Small Businesses",

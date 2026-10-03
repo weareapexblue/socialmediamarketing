@@ -1,4 +1,5 @@
 import { pricingTiers, siteConfig } from "@/lib/site";
+import { contentModifiedAt } from "@/lib/content-dates";
 
 export type FaqItem = {
   question: string;
@@ -91,9 +92,11 @@ function buildWebsiteSchema() {
   };
 }
 
-function buildFaqSchema(faqItems: FaqItem[]) {
+function buildFaqSchema(faqItems: FaqItem[], url: string) {
   return {
     "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
     mainEntity: faqItems.map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -131,6 +134,19 @@ export function buildSchemaData({
   const graph: object[] = [buildBusinessSchema(), buildWebsiteSchema()];
 
   graph.push({
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: serviceName,
+    description: serviceDescription,
+    isPartOf: { "@id": websiteId },
+    about: { "@id": businessId },
+    mainEntity: { "@id": `${url}#service` },
+    dateModified: contentModifiedAt(path),
+    inLanguage: "en-US"
+  });
+
+  graph.push({
     "@type": "Service",
     "@id": `${url}#service`,
     name: serviceName,
@@ -149,6 +165,12 @@ export function buildSchemaData({
             url: `${siteConfig.url}/pricing#${tier.id}`,
             price: tier.price.replace(/[^\d]/g, ""),
             priceCurrency: "USD",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: tier.price.replace(/[^\d]/g, ""),
+              priceCurrency: "USD",
+              referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "month" }
+            },
             category: tier.channels,
             description: `${tier.channels}. ${tier.features.join(", ")}.`
           }))
@@ -157,7 +179,7 @@ export function buildSchemaData({
   });
 
   if (faqItems.length > 0) {
-    graph.push(buildFaqSchema(faqItems));
+    graph.push(buildFaqSchema(faqItems, url));
   }
 
   if (breadcrumbs.length > 0) {
@@ -208,7 +230,7 @@ export function buildArticleSchemaData({
   ];
 
   if (faqItems.length > 0) {
-    graph.push(buildFaqSchema(faqItems));
+    graph.push(buildFaqSchema(faqItems, url));
   }
 
   if (breadcrumbs.length > 0) {

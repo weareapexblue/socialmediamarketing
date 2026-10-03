@@ -40,6 +40,7 @@ export function SiteFooter() {
         <div>
           <h3 className="font-heading text-lg text-ink">Maryland Areas</h3>
           <ul className="mt-3 space-y-2 text-sm text-ink/80">
+            <li><Link className="hover:text-ocean" href="/maryland-social-media-management">All Maryland Service Areas</Link></li>
             <li><Link className="hover:text-ocean" href="/locations/baltimore-social-media-management">Baltimore</Link></li>
             <li><Link className="hover:text-ocean" href="/locations/annapolis-social-media-management">Annapolis</Link></li>
             <li><Link className="hover:text-ocean" href="/locations/columbia-social-media-management">Columbia</Link></li>

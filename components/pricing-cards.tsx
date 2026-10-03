@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { pricingTiers } from "@/lib/site";
 
@@ -10,17 +10,19 @@ type PricingCardsProps = {
 };
 
 export function PricingCards({ compact = false }: PricingCardsProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       {pricingTiers.map((tier, index) => (
         <motion.article
           key={tier.id}
           id={tier.id}
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={false}
+          whileInView={reduceMotion ? { y: 0 } : { y: [12, 0] }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.45, delay: index * 0.1 }}
-          whileHover={{ y: -6 }}
+          transition={{ duration: reduceMotion ? 0 : 0.45, delay: index * 0.1 }}
+          whileHover={reduceMotion ? undefined : { y: -6 }}
           className="group flex h-full flex-col rounded-3xl border border-ocean/15 bg-white p-7 shadow-card"
         >
           <p className="text-xs font-black uppercase tracking-[0.18em] text-ocean">{tier.name}</p>

@@ -261,10 +261,10 @@ export const locationPages: LocationPage[] = [
     city: "Frederick",
     label: "Frederick, MD",
     region: "Frederick and surrounding Frederick County communities",
-    metaTitle: "Frederick MD Social Media Management for Local Businesses | SMM.VIP",
+    metaTitle: "Frederick, MD Social Media Management from $400/month",
     description:
-      "Frederick, Maryland social media management for contractors, restaurants, boutiques, wedding vendors, venues, and local service businesses.",
-    hero: "Make your Frederick business easier to recognize, remember, and contact",
+      "Social media management for Frederick, MD businesses from $400/month. Facebook, Instagram, short videos, and real human engagement. Send our short form.",
+    hero: "Social media management for Frederick, Maryland businesses",
     opening: [
       "Frederick businesses can serve a close local community and a much wider county at the same time. Social media helps connect those audiences when it shows the real work, people, and knowledge behind the business instead of relying on generic promotional graphics.",
       "We plan around useful moments: a contractor's project stage, a restaurant's seasonal change, a boutique's new arrival, a venue's planning detail, or a local service provider answering the question customers ask every week. A repeatable calendar gives those stories a place to go.",
@@ -340,10 +340,10 @@ export const locationPages: LocationPage[] = [
     city: "Rockville",
     label: "Rockville, MD",
     region: "Rockville and central Montgomery County",
-    metaTitle: "Rockville MD Social Media Management for Small Businesses | SMM.VIP",
+    metaTitle: "Rockville Social Media Management & Marketing from $400/mo",
     description:
-      "Rockville, Maryland social media management for medical practices, dental offices, law firms, real estate teams, restaurants, and local businesses.",
-    hero: "Build a more useful social presence for customers around Rockville",
+      "Rockville social media management from $400/month. Content strategy, Facebook, Instagram, video, and real people replying to customers. Get a practical plan.",
+    hero: "Social media management and marketing for Rockville businesses",
     opening: [
       "Rockville businesses often compete for attention across a busy Montgomery County market. Consistency matters, but usefulness matters more. People need to understand what the business does, who it is for, what the experience feels like, and how to take the next step.",
       "We turn common questions and real business activity into an organized social calendar. Professional practices can explain processes in plain language. Restaurants and retailers can keep current offerings visible. Real estate and service teams can show local knowledge without making every post sound like a sales pitch.",

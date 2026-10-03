@@ -12,6 +12,7 @@ import { getIndustryGuide } from "@/lib/industries";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildArticleSchemaData } from "@/lib/schema";
 import { getServicePage } from "@/lib/services";
+import { getLocationPage } from "@/lib/locations";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -65,6 +66,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     { name: "Blog", path: "/blog" },
     { name: post.title, path: `/blog/${post.slug}` }
   ];
+
+  const relatedLocations = (post.relatedLocationSlugs ?? [])
+    .map(getLocationPage)
+    .filter((location): location is NonNullable<typeof location> => Boolean(location));
 
   const schemaData = buildArticleSchemaData({
     path: `/blog/${post.slug}`,
@@ -164,6 +169,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </Link>
           </div>
         </section>
+
+        {relatedLocations.length > 0 ? (
+          <section className="mt-10 rounded-3xl border border-ocean/10 bg-white p-7 shadow-soft">
+            <h2 className="font-heading text-3xl text-ink">Social media support in your area</h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {relatedLocations.map((location) => (
+                <Link key={location.slug} href={`/locations/${location.slug}`} className="rounded-2xl bg-cloud p-4 text-sm font-semibold text-ocean hover:underline">{location.city} social media management</Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="mt-10 rounded-3xl border border-ocean/10 bg-white p-7 shadow-soft">
           <h2 className="font-heading text-3xl text-ink">Frequently asked questions</h2>

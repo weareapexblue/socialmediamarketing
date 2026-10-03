@@ -13,7 +13,7 @@ import { locationPages } from "@/lib/locations";
 import { servicePages } from "@/lib/services";
 
 export const metadata = buildPageMetadata({
-  title: "Maryland Social Media Management | SocialMediaMarketing.VIP",
+  title: "Maryland Social Media Marketing & Management from $400/mo",
   description:
     "Social media management for Maryland small businesses. Real people handle content, short-form video, targeted engagement, comments, and DMs from $400/month.",
   path: "/",
@@ -290,6 +290,9 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-7">
+            <Link href="/maryland-social-media-management" className="mr-4 inline-flex rounded-full border border-ocean/20 bg-white px-5 py-2.5 text-sm font-semibold text-ocean transition hover:bg-skyMint">
+              Social Media Support Across Maryland
+            </Link>
             <Link
               href="/locations"
               className="inline-flex rounded-full bg-ocean px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ink"
@@ -308,6 +311,25 @@ export default function HomePage() {
             description="Clear details to help you choose the right next step."
           />
           <FaqList items={homeFaq} />
+        </Container>
+      </section>
+
+      <section className="py-16">
+        <Container>
+          <SectionTitle eyebrow="Make A Confident Choice" title="What should your social media budget actually cover?" description="Compare the work, not just the monthly price. Get practical answers before choosing a plan." />
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              { title: "Understand monthly costs", body: "See what $400, $800, and $1,500 plans cover, what your team supplies, and how paid ads fit separately.", href: "/blog/social-media-management-cost-maryland" },
+              { title: "Build a manageable content plan", body: "Start with customer questions, a realistic calendar, and a clear owner for comments and DMs.", href: "/blog/local-business-social-media-strategy" },
+              { title: "Turn real work into useful posts", body: "A practical guide for contractors who want project photos, helpful answers, and estimate inquiries to work together.", href: "/industries/social-media-for-contractors" }
+            ].map((item) => (
+              <article key={item.href} className="rounded-3xl border border-ocean/10 bg-white p-6 shadow-soft">
+                <h2 className="font-heading text-2xl text-ink"><Link href={item.href} className="hover:text-ocean">{item.title}</Link></h2>
+                <p className="mt-3 text-sm leading-relaxed text-ink/75">{item.body}</p>
+                <Link href={item.href} className="mt-5 inline-block text-sm font-bold text-ocean hover:underline">Read the guide</Link>
+              </article>
+            ))}
+          </div>
         </Container>
       </section>
 

@@ -9,6 +9,8 @@ import { PageShell } from "@/components/page-shell";
 import { SchemaJsonLd } from "@/components/schema-json-ld";
 import { getIndustryGuide } from "@/lib/industries";
 import { getLocationPage, locationPages } from "@/lib/locations";
+import { localStrategy } from "@/lib/local-strategy";
+import { PricingCards } from "@/components/pricing-cards";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildSchemaData } from "@/lib/schema";
 
@@ -66,7 +68,7 @@ export default async function LocationDetailPage({ params }: LocationDetailPageP
     path: `/locations/${location.slug}`,
     serviceName: `Social Media Management in ${location.city}, Maryland`,
     serviceDescription: location.description,
-    faqItems: location.faq,
+    faqItems: getLocationFaq(location),
     breadcrumbs,
     areaServed: [location.city, "Maryland"]
   });
@@ -75,17 +77,30 @@ export default async function LocationDetailPage({ params }: LocationDetailPageP
     <>
       <SchemaJsonLd data={schemaData} />
       <PageShell
-        badge={`${location.label} Social Media Team`}
+        badge={`Serving ${location.label}`}
         title={location.hero}
         intro={location.description}
         breadcrumbs={breadcrumbs}
       >
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-5 rounded-3xl border border-leaf/20 bg-leaf/10 p-6">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink/80"><strong>Plans from $400/month.</strong> A real team handles content and conversation. Share your business, active platforms, and main goal in our short form. Your ad budget is optional.</p>
+          <Link href="/contact" className="inline-flex shrink-0 rounded-full bg-ocean px-5 py-3 text-sm font-bold text-white transition hover:bg-ink">Get My Social Plan</Link>
+        </div>
         <section className="rounded-3xl border border-ocean/10 bg-white p-7 shadow-soft sm:p-9">
           <h2 className="font-heading text-3xl text-ink">A social plan built around real local customers</h2>
           <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink/80">
             {location.opening.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </section>
+
+        {localStrategy[location.slug]?.map((section) => (
+          <section key={section.heading} className="mt-8 rounded-3xl border border-ocean/10 bg-white p-7 shadow-soft sm:p-9">
+            <h2 className="font-heading text-3xl text-ink">{section.heading}</h2>
+            <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink/80">
+              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </section>
+        ))}
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
           <MotionReveal>
@@ -156,6 +171,7 @@ export default async function LocationDetailPage({ params }: LocationDetailPageP
         <section className="mt-8 rounded-3xl border border-leaf/20 bg-leaf/10 p-7">
           <h2 className="font-heading text-3xl text-ink">A sensible starting plan</h2>
           <p className="mt-4 text-sm leading-relaxed text-ink/80">{location.recommendedPlan}</p>
+          <div className="mt-6"><PricingCards compact /></div>
           <Link href="/pricing" className="mt-5 inline-flex rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ocean">
             Compare All Three Plans
           </Link>
@@ -176,9 +192,21 @@ export default async function LocationDetailPage({ params }: LocationDetailPageP
           </div>
         </section>
 
+        <section className="mt-8 rounded-3xl border border-ocean/10 bg-skyMint/55 p-7">
+          <h2 className="font-heading text-3xl text-ink">Plan your content, budget, and next step</h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <Link href="/services/facebook-instagram-management" className="rounded-2xl bg-white p-4 text-sm font-semibold text-ocean hover:underline">Facebook and Instagram management</Link>
+            <Link href="/services/short-form-video" className="rounded-2xl bg-white p-4 text-sm font-semibold text-ocean hover:underline">Short-form video support</Link>
+            <Link href="/blog/social-media-management-cost-maryland" className="rounded-2xl bg-white p-4 text-sm font-semibold text-ocean hover:underline">Understand social media management costs</Link>
+            <Link href="/blog/local-business-social-media-strategy" className="rounded-2xl bg-white p-4 text-sm font-semibold text-ocean hover:underline">Build a realistic local social media strategy</Link>
+            <Link href="/maryland-social-media-management" className="rounded-2xl bg-white p-4 text-sm font-semibold text-ocean hover:underline">See our Maryland service coverage</Link>
+            {location.city === "Towson" ? <Link href="/locations/baltimore-social-media-management" className="rounded-2xl bg-white p-4 text-sm font-semibold text-ocean hover:underline">Social media support for Baltimore businesses</Link> : null}
+          </div>
+        </section>
+
         <section className="mt-8 rounded-3xl border border-ocean/10 bg-white p-7 shadow-soft">
           <h2 className="font-heading text-3xl text-ink">Frequently asked questions</h2>
-          <div className="mt-5"><FaqList items={location.faq} /></div>
+          <div className="mt-5"><FaqList items={getLocationFaq(location)} /></div>
         </section>
 
         <LeadCta
@@ -188,4 +216,22 @@ export default async function LocationDetailPage({ params }: LocationDetailPageP
       </PageShell>
     </>
   );
+}
+
+function getLocationFaq(location: (typeof locationPages)[number]) {
+  return [
+    {
+      question: `How much does social media management cost for a ${location.city} business?`,
+      answer: "Our monthly plans are $400 for Facebook and Instagram, $800 for Meta, TikTok, and YouTube, and $1,500 for up to ten platforms with expanded engagement. Paid advertising and ad spend are separate."
+    },
+    ...location.faq,
+    {
+      question: "Do we need to provide photos and video?",
+      answer: "We use your approved photos, clips, business updates, and expertise to create a practical calendar. We help organize what to capture. On-site shoots and extra production are discussed separately rather than assumed to be included."
+    },
+    {
+      question: `Do you have an office in ${location.city}?`,
+      answer: `We are a Maryland-based team serving ${location.city}. This page describes our service coverage, not a separate local office. Planning, approvals, and account management can be coordinated remotely.`
+    }
+  ];
 }

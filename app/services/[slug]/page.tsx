@@ -11,6 +11,7 @@ import { getIndustryGuide } from "@/lib/industries";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildSchemaData } from "@/lib/schema";
 import { getServicePage, servicePages } from "@/lib/services";
+import { locationPages } from "@/lib/locations";
 
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
@@ -77,6 +78,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         intro={service.description}
         breadcrumbs={breadcrumbs}
       >
+        <div className="mb-8 rounded-3xl border border-leaf/20 bg-leaf/10 p-6">
+          <p className="text-sm leading-relaxed text-ink/80">{service.slug === "social-media-advertising" ? "Paid campaign management and media spend are scoped separately from our organic plans." : "Organic social media plans start at $400/month. Compare the content, platforms, and human engagement included before choosing your scope."}</p>
+          <div className="mt-4 flex flex-wrap gap-4">
+            <Link href="/contact" className="rounded-full bg-ocean px-5 py-2.5 text-sm font-bold text-white hover:bg-ink">Get My Social Plan</Link>
+            <Link href="/pricing" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ocean hover:bg-skyMint">Compare Monthly Plans</Link>
+          </div>
+        </div>
         <section className="rounded-3xl border border-ocean/10 bg-white p-7 shadow-soft sm:p-9">
           <h2 className="font-heading text-3xl text-ink">What this service is designed to do</h2>
           <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink/80">
@@ -173,6 +181,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </Link>
             ))}
           </div>
+        </section>
+
+        <section className="mt-8 rounded-3xl border border-ocean/10 bg-skyMint/55 p-7">
+          <h2 className="font-heading text-3xl text-ink">Local support across Maryland</h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink/75">Explore content ideas and customer questions for the area your business actually serves.</p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {locationPages.map((location) => <Link key={location.slug} href={`/locations/${location.slug}`} className="rounded-2xl bg-white p-4 text-sm font-semibold text-ocean hover:underline">{location.city} social media management</Link>)}
+          </div>
+          <Link href="/blog/local-business-social-media-strategy" className="mt-5 inline-block text-sm font-bold text-ocean hover:underline">Plan a realistic local social media strategy</Link>
         </section>
 
         <section className="mt-8 rounded-3xl border border-ocean/10 bg-white p-7 shadow-soft">

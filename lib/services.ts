@@ -25,10 +25,10 @@ export const servicePages: ServicePage[] = [
   {
     slug: "social-media-management",
     name: "Social Media Management",
-    metaTitle: "Social Media Management in Maryland | SocialMediaMarketing.VIP",
+    metaTitle: "Small Business Social Media Management from $400/month",
     description:
       "Social media management for Maryland small businesses, including planning, posting, short-form video, engagement, DM replies, and a clear monthly workflow.",
-    hero: "Consistent social media, without adding another full-time job to your week",
+    hero: "Social media management for small businesses, without the extra workload",
     opening: [
       "Social media management should make your business easier to discover and easier to trust. We plan the calendar, prepare posts, format content for each platform, publish on schedule, and keep an eye on the conversations that follow.",
       "Our approach is built for owner-led and local businesses. You do not need a complicated marketing department or a constant stream of polished studio content. You need a clear rhythm, useful stories from the work you already do, and real people who can speak with customers in a natural way.",
@@ -120,7 +120,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "facebook-instagram-management",
     name: "Facebook and Instagram Management",
-    metaTitle: "Facebook and Instagram Management in Maryland | SMM.VIP",
+    metaTitle: "Facebook & Instagram Management from $400/month | SMM.VIP",
     description:
       "Friendly Facebook and Instagram management for Maryland local businesses, with weekly posts, human engagement, comment monitoring, and DM replies.",
     hero: "Give Facebook and Instagram the steady attention your customers notice",
@@ -151,7 +151,7 @@ export const servicePages: ServicePage[] = [
       "Weekly engagement with potential customers and targeted local posts",
       "Comment monitoring and friendly replies to DMs and comments",
       "Story and reel ideas that make everyday business moments more useful",
-      "Profile checks for current links, descriptions, services, and contact details"
+      "Review of the contact links and business details needed for accurate content; ongoing profile optimization is included in Tier 3"
     ],
     humanDifference: [
       "Meta tools can combine inboxes and schedule content, but customer conversations still need judgment. A person asking about an appointment should not receive the same style of reply as someone leaving a compliment or raising a service concern.",
@@ -218,7 +218,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Social Media Engagement Services in Maryland | SMM.VIP",
     description:
       "Human social media engagement for local businesses: follow potential customers, comment on targeted posts, and respond to DMs and comments.",
-    hero: "Posting starts the conversation. Human engagement keeps it moving.",
+    hero: "Social media engagement, with real people handling the conversation",
     opening: [
       "A social account can look active and still feel empty if nobody responds. Community management is the work that happens after a post goes live: noticing questions, acknowledging people, joining relevant conversations, and helping interested customers take the next step.",
       "Our engagement service includes following potential customers, commenting on targeted public posts, and responding to DMs and comments. It is not a bot blasting generic reactions. A real person reads the context, uses your response guide, and protects the tone of your brand.",
@@ -313,7 +313,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Short-Form Video Services for Maryland Businesses | SMM.VIP",
     description:
       "Practical Reels, TikTok, and YouTube Shorts support for Maryland small businesses, from monthly topic planning to editing and platform formatting.",
-    hero: "Turn the work you already do into short videos people can understand",
+    hero: "Short-form video support for Reels, TikTok, and YouTube Shorts",
     opening: [
       "Short-form video does not require your business to chase every trend. A useful thirty-second explanation, a quick look behind the scenes, a project reveal, or a staff introduction can help people understand your work faster than a polished advertisement.",
       "We plan video around moments your team can realistically capture. That may be a dish leaving the kitchen, a contractor explaining one detail, a trainer demonstrating a movement, a stylist showing a transformation, or an owner answering a common question. The goal is to make expertise and personality visible without interrupting the whole workday.",

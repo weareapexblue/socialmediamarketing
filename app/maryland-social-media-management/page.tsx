@@ -10,7 +10,7 @@ import { buildSchemaData } from "@/lib/schema";
 import { locationPages } from "@/lib/locations";
 
 export const metadata = buildPageMetadata({
-  title: "Maryland Social Media Management for Local Businesses | SMM.VIP",
+  title: "Maryland Social Media Service Areas & Local Business Support",
   description:
     "Maryland social media management for small businesses in Baltimore, Annapolis, Columbia, Bethesda, Rockville, and surrounding communities.",
   path: "/maryland-social-media-management",
@@ -90,7 +90,7 @@ const deliverables = [
   "Local hashtag and geo-tag research for stronger nearby visibility",
   "Community management: follow prospects, comment on targeted posts, and reply to DMs/comments",
   "Performance review used to refine upcoming content, with growth reporting included in Tier 3",
-  "Profile optimization updates so your channels match current offers, hours, and services"
+  "Tier 3 profile optimization to align your channels with current offers, hours, and services"
 ];
 
 const internalLinks = [
@@ -106,7 +106,7 @@ export default function MarylandSocialMediaManagementPage() {
       <SchemaJsonLd data={schemaData} />
       <PageShell
         badge="Maryland Social Media Management"
-        title="Maryland social media management built for local businesses"
+        title="Local social media support across Maryland"
         intro="We help Maryland businesses stay consistent across social platforms with practical strategy, friendly engagement, and real people behind your brand."
         breadcrumbs={[
           { name: "Home", path: "/" },
