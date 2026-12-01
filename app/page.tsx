@@ -162,10 +162,10 @@ export default function HomePage() {
             {servicePages.slice(0, 4).map((service, index) => (
               <MotionReveal key={service.slug} delay={index * 0.05}>
                 <article className="group flex h-full flex-col rounded-3xl border border-ocean/10 bg-cloud p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-card">
-                  <h2 className="font-heading text-2xl text-ink">{service.name}</h2>
+                  <h3 className="font-heading text-2xl text-ink">{service.name}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/75">{service.description}</p>
                   <Link href={`/services/${service.slug}`} className="mt-5 text-sm font-bold text-ocean hover:underline">
-                    See What Is Included
+                    Explore {service.name}
                   </Link>
                 </article>
               </MotionReveal>
@@ -321,7 +321,7 @@ export default function HomePage() {
             {[
               { title: "Understand monthly costs", body: "See what $400, $800, and $1,500 plans cover, what your team supplies, and how paid ads fit separately.", href: "/blog/social-media-management-cost-maryland" },
               { title: "Build a manageable content plan", body: "Start with customer questions, a realistic calendar, and a clear owner for comments and DMs.", href: "/blog/local-business-social-media-strategy" },
-              { title: "Turn real work into useful posts", body: "A practical guide for contractors who want project photos, helpful answers, and estimate inquiries to work together.", href: "/industries/social-media-for-contractors" }
+              { title: "See a month of Facebook and Instagram posts", body: "Follow a bakery through four weeks of captions, video ideas and customer replies.", href: "/sample-social-media-calendar" }
             ].map((item) => (
               <article key={item.href} className="rounded-3xl border border-ocean/10 bg-white p-6 shadow-soft">
                 <h2 className="font-heading text-2xl text-ink"><Link href={item.href} className="hover:text-ocean">{item.title}</Link></h2>

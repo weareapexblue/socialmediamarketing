@@ -82,6 +82,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <p className="text-sm leading-relaxed text-ink/80">{service.slug === "social-media-advertising" ? "Paid campaign management and media spend are scoped separately from our organic plans." : "Organic social media plans start at $400/month. Compare the content, platforms, and human engagement included before choosing your scope."}</p>
           <div className="mt-4 flex flex-wrap gap-4">
             <Link href="/contact" className="rounded-full bg-ocean px-5 py-2.5 text-sm font-bold text-white hover:bg-ink">Get My Social Plan</Link>
+            {service.slug === "facebook-instagram-management" && (
+              <Link href="/sample-social-media-calendar" className="self-center text-sm font-bold text-ocean underline">View a sample month of Facebook and Instagram posts</Link>
+            )}
             <Link href="/pricing" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ocean hover:bg-skyMint">Compare Monthly Plans</Link>
           </div>
         </div>

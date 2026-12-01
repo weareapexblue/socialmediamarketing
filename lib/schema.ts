@@ -20,6 +20,7 @@ type SchemaInput = {
   areaServed?: string | string[];
   serviceType?: string;
   includeOffers?: boolean;
+  pageType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
 };
 
 type ArticleSchemaInput = {
@@ -128,55 +129,58 @@ export function buildSchemaData({
   breadcrumbs = [],
   areaServed = "Maryland",
   serviceType = "Social media management",
-  includeOffers = true
+  includeOffers = true,
+  pageType = "WebPage"
 }: SchemaInput) {
   const url = `${siteConfig.url}${path}`;
   const graph: object[] = [buildBusinessSchema(), buildWebsiteSchema()];
 
   graph.push({
-    "@type": "WebPage",
+    "@type": pageType,
     "@id": `${url}#webpage`,
     url,
     name: serviceName,
     description: serviceDescription,
     isPartOf: { "@id": websiteId },
     about: { "@id": businessId },
-    mainEntity: { "@id": `${url}#service` },
+    ...(pageType === "WebPage" ? { mainEntity: { "@id": `${url}#service` } } : {}),
     dateModified: contentModifiedAt(path),
     inLanguage: "en-US"
   });
 
-  graph.push({
-    "@type": "Service",
-    "@id": `${url}#service`,
-    name: serviceName,
-    serviceType,
-    description: serviceDescription,
-    provider: {
-      "@id": businessId
-    },
-    areaServed: buildAreaServed(areaServed),
-    url,
-    ...(includeOffers
-      ? {
-          offers: pricingTiers.map((tier) => ({
-            "@type": "Offer",
-            name: `${tier.name} - ${tier.subtitle}`,
-            url: `${siteConfig.url}/pricing#${tier.id}`,
-            price: tier.price.replace(/[^\d]/g, ""),
-            priceCurrency: "USD",
-            priceSpecification: {
-              "@type": "UnitPriceSpecification",
+  if (pageType === "WebPage") {
+    graph.push({
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: serviceName,
+      serviceType,
+      description: serviceDescription,
+      provider: {
+        "@id": businessId
+      },
+      areaServed: buildAreaServed(areaServed),
+      url,
+      ...(includeOffers
+        ? {
+            offers: pricingTiers.map((tier) => ({
+              "@type": "Offer",
+              name: `${tier.name} - ${tier.subtitle}`,
+              url: `${siteConfig.url}/pricing#${tier.id}`,
               price: tier.price.replace(/[^\d]/g, ""),
               priceCurrency: "USD",
-              referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "month" }
-            },
-            category: tier.channels,
-            description: `${tier.channels}. ${tier.features.join(", ")}.`
-          }))
-        }
-      : {})
-  });
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: tier.price.replace(/[^\d]/g, ""),
+                priceCurrency: "USD",
+                referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "month" }
+              },
+              category: tier.channels,
+              description: `${tier.channels}. ${tier.features.join(", ")}.`
+            }))
+          }
+        : {})
+    });
+  }
 
   if (faqItems.length > 0) {
     graph.push(buildFaqSchema(faqItems, url));

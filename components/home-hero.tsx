@@ -40,14 +40,14 @@ export function HomeHero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75"
           >
-            We plan, post, create short-form video, follow potential customers, comment on targeted posts, and respond to DMs and comments with a friendly human voice.
+            Send us photos from your workday and the questions customers keep asking. We turn them into posts and short videos, then handle comments and DMs in your brand’s voice.
           </motion.p>
-          <p className="mt-4 text-sm font-bold text-ocean">For local businesses. From $400/month. Paid ads are separate.</p>
+          <p className="mt-4 text-sm font-bold text-ocean">Facebook and Instagram together from $400/month. Paid ads are separate.</p>
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.3 }}
-            className="mt-8 flex flex-wrap gap-3"
+            className="mt-8 grid gap-3 text-center sm:flex sm:flex-wrap"
           >
             <Link
               href="/contact"

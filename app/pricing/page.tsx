@@ -87,7 +87,7 @@ export default function PricingPage() {
       <PageShell
         badge="Pricing"
         title="Social media management packages, with clear monthly pricing"
-        intro="Clear monthly pricing, friendly support, and real human interaction. No bloated retainers. No fake promises."
+        intro="Compare Facebook and Instagram management at $400 per month with plans for more video, more platforms or growth reporting. Each tier includes human replies."
         breadcrumbs={breadcrumbs}
       >
         <MotionReveal>
@@ -110,7 +110,8 @@ export default function PricingPage() {
               Every tier includes real human communication. The main differences are channel coverage, content frequency, video volume, and engagement depth.
             </p>
           </div>
-          <div className="overflow-x-auto">
+          <p className="px-7 pb-3 text-sm text-ink/75 md:hidden">Swipe across to compare all three plans.</p>
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Monthly plan comparison">
             <table className="w-full min-w-[760px] border-collapse text-left text-sm">
               <thead className="bg-ocean text-white">
                 <tr>
@@ -150,6 +151,7 @@ export default function PricingPage() {
           </div>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link href="/blog/social-media-management-cost-maryland" className="text-sm font-bold text-ocean hover:underline">Read our social media cost guide</Link>
+            <Link href="/sample-social-media-calendar" className="text-sm font-bold text-ocean hover:underline">See a sample month on Facebook and Instagram</Link>
             <Link href="/how-it-works" className="text-sm font-bold text-ocean hover:underline">See the planning and approval process</Link>
           </div>
         </section>

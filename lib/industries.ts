@@ -626,7 +626,7 @@ export const industryGuides: IndustryGuide[] = [
     tierReason:
       "Coffee shops benefit from frequent content and cross-platform visibility, so Tier 2 provides enough cadence to stay top of feed.",
     localAngle:
-      "In Maryland neighborhoods, coffee shops often become community anchors, and social media helps that community feel stay visible online.",
+      "For a Maryland café that wants more weekday pickups, photograph the pickup shelf from the entrance and pair it with the current order-ahead link. Ask the morning shift which part confuses first-time guests. If customers go to the register after ordering online, a ten-second walkthrough may be more helpful than another latte photo.",
     ctaHeadline: "Give nearby customers more reasons to stop in",
     ctaBody:
       "We help coffee shops stay consistent online so your drinks, people, and local vibe reach both new faces and regulars.",

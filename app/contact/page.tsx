@@ -43,7 +43,7 @@ const schemaData = buildSchemaData({
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact" }
   ],
-  includeOffers: false
+  pageType: "ContactPage"
 });
 
 export default function ContactPage() {

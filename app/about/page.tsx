@@ -48,7 +48,7 @@ const schemaData = buildSchemaData({
     { name: "Home", path: "/" },
     { name: "About", path: "/about" }
   ],
-  includeOffers: false
+  pageType: "AboutPage"
 });
 
 const values = [

@@ -122,8 +122,8 @@ export const servicePages: ServicePage[] = [
     name: "Facebook and Instagram Management",
     metaTitle: "Facebook & Instagram Management from $400/month | SMM.VIP",
     description:
-      "Friendly Facebook and Instagram management for Maryland local businesses, with weekly posts, human engagement, comment monitoring, and DM replies.",
-    hero: "Give Facebook and Instagram the steady attention your customers notice",
+      "Get Facebook and Instagram managed together from $400/month. See the posting schedule, short-form video, comment monitoring and DM replies included.",
+    hero: "Facebook and Instagram management for Maryland small businesses",
     opening: [
       "Facebook and Instagram are often the first places a local customer checks after hearing about a business. An active page helps them confirm that you are open, involved, responsive, and still doing work they can trust.",
       "We manage both Meta platforms as one connected system without making them look identical. Facebook is useful for local updates, community conversations, events, and detailed information. Instagram is stronger for visual proof, short video, stories, and quick brand discovery. Each post is shaped for the way people use that platform.",

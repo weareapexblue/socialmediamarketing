@@ -103,6 +103,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </ul>
         </section>
 
+        {post.slug === "local-business-social-media-strategy" && (
+          <aside className="mb-8 rounded-2xl bg-white p-6">
+            <Link href="/sample-social-media-calendar" className="font-bold text-ocean underline">Use the four-week Facebook and Instagram calendar</Link>
+            <p className="mt-2 text-sm text-ink/80">Adapt a bakery’s sample captions, Reel shot list and pickup instructions to your own business.</p>
+          </aside>
+        )}
+
         <div className="space-y-8">
           {post.sections.map((section, index) => (
             <MotionReveal key={section.heading} delay={index * 0.02}>

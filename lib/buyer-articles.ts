@@ -100,7 +100,7 @@ export const buyerArticles: BlogPost[] = [
     title: "A Practical Social Media Strategy for Your Local Business",
     description: "Build a realistic local social media plan: choose an audience, organize content, make room for human replies, and connect posts to a useful next step.",
     publishedAt: "2026-10-02",
-    updatedAt: "2026-10-02",
+    updatedAt: "2026-12-01",
     keyTakeaways: [
       "Start with one business priority and the people you genuinely serve.",
       "Build repeatable content around customer questions, your work, and your team.",
@@ -162,6 +162,13 @@ export const buyerArticles: BlogPost[] = [
         paragraphs: [
           "Not every post needs a hard sell, but the account should make the next step clear. A useful educational post can link to a relevant service explanation. A venue walkthrough can point to a tour request. A product introduction can tell customers how to check availability. An estimate-focused post should send people to a working form, not to a homepage where they must search again.",
           "Keep the request reasonable for the stage of interest. Someone learning about a service may want an answer before a consultation. Someone ready to book needs the right contact path. If you use a form, ask for enough detail to follow up without creating unnecessary friction. Make optional questions visibly optional, and check that the business has a person responsible for responding to the inquiry."
+        ]
+      },
+      {
+        heading: "Follow an inquiry from a post to an appointment",
+        paragraphs: [
+          "Try one row per inquiry. Record the week, the post if known, the service requested and whether the person booked. Suppose a contractor gets eight messages after a deck video. Two ask about stain, three come from outside the service area and three request an estimate nearby. Record the three estimate requests, then ask the office how many became appointments.",
+          "When a caller cannot remember where they heard about you, leave the source unknown. At your next planning meeting, compare the questions people asked with the action each post invited. If people keep asking how to book, check the profile link on a phone before making another video."
         ]
       },
       {
