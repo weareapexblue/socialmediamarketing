@@ -106,7 +106,7 @@ export const locationPages: LocationPage[] = [
     metaTitle: "Annapolis Social Media Management for Local Businesses | SMM.VIP",
     description:
       "Annapolis social media management for restaurants, boutiques, real estate professionals, event businesses, and local service providers.",
-    hero: "Help your Annapolis business stay visible beyond the busy weekend",
+    hero: "Social media management for Annapolis businesses",
     opening: [
       "Annapolis businesses often serve a mix of residents, regional visitors, event guests, and customers arriving for a specific experience. Social content needs to answer practical questions while still showing the personality and sense of place that drew people to the business.",
       "We create a steady plan around seasonal changes, local routines, services, staff knowledge, events, and the visual moments already available in your day. That gives your audience reasons to stay connected between visits instead of only hearing from you when there is a promotion.",
@@ -422,7 +422,7 @@ export const locationPages: LocationPage[] = [
     metaTitle: "Towson Social Media Management for Local Businesses | SMM.VIP",
     description:
       "Towson social media management for home service companies, practices, fitness studios, restaurants, retailers, and Baltimore County businesses.",
-    hero: "Keep your Towson business active, helpful, and easy to reach online",
+    hero: "Social media management for Towson small businesses",
     opening: [
       "Towson businesses may serve customers in the town center, nearby residential communities, or across a much larger Baltimore County radius. Social media should make that coverage and customer experience easy to understand while giving people a reason to remember the business.",
       "We build a practical mix of education, proof, people, offers, and local context. A home service company can show process and preparation. A practice can answer general questions. A studio can make the first visit feel less intimidating. A restaurant or retailer can keep current reasons to visit visible.",

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const basePages = [
     "",
     "/about",
+    "/sample-social-media-calendar",
     "/services",
     "/pricing",
     "/contact",

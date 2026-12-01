@@ -1,7 +1,32 @@
 export type LocalStrategySection = { heading: string; paragraphs: string[] };
 
 export const localStrategy: Record<string, LocalStrategySection[]> = {
+  "towson-social-media-management": [
+    {
+      heading: "A sample posting week for a Towson repair shop",
+      paragraphs: [
+        "Suppose a customer near Towson asks whether they can leave a car before work. Have the shop photograph its actual drop-off entrance and confirm the key procedure. The Facebook caption can explain how to arrange an appointment. The Instagram post can show which door to use. Keep keys, plates and customer paperwork out of the frame.",
+        "Give whoever checks the inbox one approved answer about drop-off and a booking link. Route questions about a specific repair to the service advisor. If the same question comes up again, the advisor can send the post to the next customer. Track how many local inquiries become appointments before choosing another topic."
+      ]
+    }
+  ],
+  "annapolis-social-media-management": [
+    {
+      heading: "Plan a weekday post for an Annapolis private dining room",
+      paragraphs: [
+        "A host fielding private-dining calls can supply the best brief for the next post. Take one photo from the doorway and one of the table set for a group. Have the manager confirm the guest range, accessible entrance and inquiry process. In the caption, invite the organizer to send a date and head count through the event form.",
+        "Use a different reply for someone looking for a table tonight. Send the reservation link for dinner and the event inquiry link for a group. At the end of the week, check how many messages were group inquiries and which dates they wanted. That tells the manager whether the next post should show a weekday layout or explain how far ahead to book."
+      ]
+    }
+  ],
   "rockville-social-media-management": [
+    {
+      heading: "A Rockville video brief for a contractor serving Montgomery County",
+      paragraphs: [
+        "Start with a question from an estimate visit. For example, a homeowner choosing deck boards may want to see how two finishes look in daylight. Film both samples side by side, then show the edge detail while the installer explains one maintenance tradeoff. Caption the clip so the comparison makes sense with the sound off.",
+        "Link the Facebook post to the deck estimate page. On Instagram, point viewers to the same destination in the profile. If the crew serves Gaithersburg as well as Rockville, say so where the customer asks for an estimate. Record finish questions separately from requests to visit a property. That distinction helps decide whether to make a second comparison video or improve the estimate form."
+      ]
+    },
     {
       heading: "A social media strategy for Rockville, not a generic posting list",
       paragraphs: [

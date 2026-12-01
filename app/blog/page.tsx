@@ -46,7 +46,7 @@ const schemaData = buildSchemaData({
     "Educational social media articles focused on practical strategy for local and small businesses.",
   faqItems,
   breadcrumbs,
-  includeOffers: false
+  pageType: "CollectionPage"
 });
 
 export default function BlogPage() {
@@ -63,7 +63,7 @@ export default function BlogPage() {
           {blogPosts.map((post, index) => (
             <MotionReveal key={post.slug} delay={index * 0.03}>
               <article className="group rounded-3xl border border-ocean/10 bg-white p-6 shadow-soft">
-                <h2 className="font-heading text-2xl text-ink">{post.title}</h2>
+                <h2 className="font-heading text-2xl text-ink"><Link href={`/blog/${post.slug}`} className="hover:underline">{post.title}</Link></h2>
                 <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-ocean">
                   Updated {formatDate(post.updatedAt)}
                 </p>
@@ -72,7 +72,7 @@ export default function BlogPage() {
                   href={`/blog/${post.slug}`}
                   className="mt-5 inline-flex rounded-full bg-skyMint px-4 py-2 text-sm font-semibold text-ink transition group-hover:bg-ocean group-hover:text-white"
                 >
-                  Read article
+                  Read article<span className="sr-only"> about {post.title}</span>
                 </Link>
               </article>
             </MotionReveal>

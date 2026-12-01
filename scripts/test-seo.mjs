@@ -10,7 +10,11 @@ const paths = [
   "/locations/rockville-social-media-management",
   "/locations/frederick-social-media-management",
   "/blog/social-media-management-cost-maryland",
-  "/blog/local-business-social-media-strategy"
+  "/blog/local-business-social-media-strategy",
+  "/sample-social-media-calendar",
+  "/services/facebook-instagram-management",
+  "/locations/towson-social-media-management",
+  "/locations/annapolis-social-media-management"
 ];
 
 for (const path of paths) {
@@ -47,7 +51,7 @@ for (const path of paths) {
     assert.ok(main.includes('href="/locations/'), `${path}: relevant location links`);
     const article = graph.find((node) => node["@type"] === "BlogPosting");
     assert.equal(article.datePublished, "2026-10-02");
-    assert.equal(article.dateModified, "2026-10-02");
+    assert.equal(article.dateModified, path.endsWith("local-business-social-media-strategy") ? "2026-12-01" : "2026-10-02");
   }
   if (path === "/contact") {
     assert.ok(main.includes('name="adBudget"'), "Optional budget input exists");
